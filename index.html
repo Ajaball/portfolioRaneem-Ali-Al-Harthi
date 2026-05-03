@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>رنيم علي الحارثي | Portfolio</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Readex Pro (Modern, Geometric, Minimalist) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind Configuration (Minimalist Palette) -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Readex Pro"', 'sans-serif'],
+                    },
+                    colors: {
+                        olive: '#7A7355',      /* Accent: Calm Olive */
+                        black: '#111111',      /* Primary text */
+                        gray80: '#808080',     /* Secondary text/borders */
+                        grayA4: '#A4A4A4',     /* Light borders/icons */
+                        grayD2: '#D2D2D2',     /* Very light borders/backgrounds */
+                        bgSoft: '#FAFAFA',     /* Soft White Background */
+                        white: '#FFFFFF',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FAFAFA;
+            color: #111111;
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        /* Minimalist Transitions */
+        .fade-in {
+            animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+            transform: translateY(10px);
+        }
+        
+        @keyframes fadeIn {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Minimalist active link style */
+        .nav-link {
+            position: relative;
+            color: #808080;
+            transition: color 0.3s ease;
+        }
+        .nav-link:hover {
+            color: #111111;
+        }
+        .nav-link.active {
+            color: #111111;
+            font-weight: 600;
+        }
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: #7A7355; /* Olive accent */
+        }
+
+        /* Custom Scrollbar Minimal */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAFAFA; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D2D2D2; 
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #A4A4A4; 
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+    <!-- Minimalist Header -->
+    <header class="bg-bgSoft/90 backdrop-blur-sm sticky top-0 z-50 border-b border-grayD2">
+        <div class="max-w-6xl mx-auto px-6 lg:px-8">
+            <div class="flex items-center justify-between h-24">
+                
+                <!-- Minimal Logo -->
+                <div class="flex items-center gap-4 cursor-pointer" onclick="switchTab('home')">
+                    <div class="w-10 h-10 border-2 border-olive flex items-center justify-center text-olive font-bold text-lg">
+                        ر
+                    </div>
+                    <div>
+                        <h1 class="text-lg font-bold tracking-tight text-black">رنيم الحارثي</h1>
+                        <p class="text-[11px] uppercase tracking-widest text-gray80 mt-1">Portfolio</p>
+                    </div>
+                </div>
+
+                <!-- Desktop Nav -->
+                <nav class="hidden md:flex space-x-10 space-x-reverse">
+                    <button onclick="switchTab('home')" class="nav-link active text-sm tracking-wide" data-target="home">الرئيسية</button>
+                    <button onclick="switchTab('qualifications')" class="nav-link text-sm tracking-wide" data-target="qualifications">المؤهلات العلمية</button>
+                    <button onclick="switchTab('achievements')" class="nav-link text-sm tracking-wide" data-target="achievements">أهم الإنجازات</button>
+                    <button onclick="switchTab('contact')" class="nav-link text-sm tracking-wide" data-target="contact">اتصل بي</button>
+                </nav>
+
+                <!-- Mobile Nav Toggle -->
+                <button id="mobile-menu-btn" class="md:hidden text-black focus:outline-none">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Nav Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-grayD2 absolute w-full">
+            <div class="px-6 py-4 flex flex-col space-y-4">
+                <button onclick="switchTab('home'); closeMobileMenu()" class="text-right text-sm font-medium text-gray80 hover:text-olive transition" data-target="home">الرئيسية</button>
+                <div class="h-[1px] w-full bg-grayD2"></div>
+                <button onclick="switchTab('qualifications'); closeMobileMenu()" class="text-right text-sm font-medium text-gray80 hover:text-olive transition" data-target="qualifications">المؤهلات العلمية</button>
+                <div class="h-[1px] w-full bg-grayD2"></div>
+                <button onclick="switchTab('achievements'); closeMobileMenu()" class="text-right text-sm font-medium text-gray80 hover:text-olive transition" data-target="achievements">أهم الإنجازات</button>
+                <div class="h-[1px] w-full bg-grayD2"></div>
+                <button onclick="switchTab('contact'); closeMobileMenu()" class="text-right text-sm font-medium text-gray80 hover:text-olive transition" data-target="contact">اتصل بي</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-6xl mx-auto w-full px-6 lg:px-8 py-12 md:py-20">
+
+        <!-- ==================== 1. الصفحة الرئيسية ==================== -->
+        <section id="home" class="content-section block fade-in">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Text Content -->
+                <div class="lg:col-span-7">
+                    <div class="inline-block border border-grayD2 px-3 py-1 text-xs tracking-wider text-gray80 uppercase mb-6">
+                        مرحباً بك
+                    </div>
+                    <h2 class="text-4xl md:text-5xl font-bold text-black mb-6 leading-tight">
+                        أنا رنيم علي الحارثي،<br>
+                        <span class="text-olive text-3xl md:text-4xl">شغوفة بالتطوير والإبداع الرقمي.</span>
+                    </h2>
+                    
+                    <div class="mt-8 border-r-2 border-olive pr-6">
+                        <h3 class="text-lg font-semibold text-black mb-3">نبذة عني</h3>
+                        <p class="text-gray80 leading-relaxed text-justify md:text-lg font-light">
+                            أنا متدربة في تخصص الوسائط المتعددة وتقنيات الويب، مهتمة بتصميم المواقع وتطويرها، وأسعى لتطوير مهاراتي في مجال التقنية والإبداع الرقمي لتقديم أعمال تعكس البساطة والاحترافية.
+                        </p>
+                    </div>
+
+                    <div class="mt-10 flex gap-4">
+                        <button onclick="switchTab('achievements')" class="bg-black text-white px-8 py-3 text-sm tracking-wide hover:bg-olive transition-colors duration-300">
+                            استعراض الأعمال
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Skills Minimalist UI -->
+                <div class="lg:col-span-5 bg-white border border-grayD2 p-8 lg:p-10">
+                    <div class="flex items-center gap-3 mb-8">
+                        <i class="fas fa-sliders-h text-olive"></i>
+                        <h3 class="text-lg font-semibold text-black">المهارات الشخصية</h3>
+                    </div>
+                    
+                    <ul class="space-y-4">
+                        <li class="flex items-center gap-4 group">
+                            <span class="w-2 h-2 bg-grayD2 group-hover:bg-olive transition-colors"></span>
+                            <span class="text-gray80 group-hover:text-black transition-colors font-medium">العمل ضمن فريق</span>
+                        </li>
+                        <li class="flex items-center gap-4 group">
+                            <span class="w-2 h-2 bg-grayD2 group-hover:bg-olive transition-colors"></span>
+                            <span class="text-gray80 group-hover:text-black transition-colors font-medium">إدارة الوقت</span>
+                        </li>
+                        <li class="flex items-center gap-4 group">
+                            <span class="w-2 h-2 bg-grayD2 group-hover:bg-olive transition-colors"></span>
+                            <span class="text-gray80 group-hover:text-black transition-colors font-medium">الإبداع في التصميم</span>
+                        </li>
+                        <li class="flex items-center gap-4 group">
+                            <span class="w-2 h-2 bg-grayD2 group-hover:bg-olive transition-colors"></span>
+                            <span class="text-gray80 group-hover:text-black transition-colors font-medium">حل المشكلات</span>
+                        </li>
+                        <li class="flex items-center gap-4 group">
+                            <span class="w-2 h-2 bg-grayD2 group-hover:bg-olive transition-colors"></span>
+                            <span class="text-gray80 group-hover:text-black transition-colors font-medium">التعلم السريع</span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==================== 2. صفحة المؤهلات العلمية ==================== -->
+        <section id="qualifications" class="content-section hidden fade-in">
+            <div class="mb-12">
+                <h2 class="text-3xl font-bold text-black mb-2">المؤهلات العلمية</h2>
+                <div class="w-12 h-[2px] bg-olive"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- التعليم -->
+                <div class="bg-white border border-grayD2 p-8 hover:border-olive transition-colors duration-300">
+                    <i class="fas fa-graduation-cap text-2xl text-grayA4 mb-6"></i>
+                    <h3 class="text-xl font-bold text-black mb-4">التعليم</h3>
+                    <div class="space-y-2">
+                        <h4 class="font-semibold text-black">دبلوم حاسب وتقنية المعلومات</h4>
+                        <p class="text-sm text-olive">تخصص الوسائط المتعددة وتقنيات الويب</p>
+                    </div>
+                </div>
+
+                <!-- الدورات -->
+                <div class="bg-white border border-grayD2 p-8 hover:border-olive transition-colors duration-300">
+                    <i class="fas fa-certificate text-2xl text-grayA4 mb-6"></i>
+                    <h3 class="text-xl font-bold text-black mb-4">الدورات التدريبية</h3>
+                    <ul class="space-y-3 text-gray80 text-sm leading-relaxed">
+                        <li class="flex items-start gap-2">
+                            <i class="fas fa-check text-olive mt-1 text-[10px]"></i>
+                            <span>دورة أساسيات تصميم المواقع</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fas fa-check text-olive mt-1 text-[10px]"></i>
+                            <span>دورة HTML و CSS</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fas fa-check text-olive mt-1 text-[10px]"></i>
+                            <span>دورة مهارات الحاسب</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- الخبرات -->
+                <div class="bg-white border border-grayD2 p-8 hover:border-olive transition-colors duration-300">
+                    <i class="fas fa-briefcase text-2xl text-grayA4 mb-6"></i>
+                    <h3 class="text-xl font-bold text-black mb-4">الخبرات</h3>
+                    <ul class="space-y-3 text-gray80 text-sm leading-relaxed">
+                        <li class="flex items-start gap-2">
+                            <i class="fas fa-check text-olive mt-1 text-[10px]"></i>
+                            <span>تنفيذ مشاريع مواقع بسيطة خلال التدريب</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fas fa-check text-olive mt-1 text-[10px]"></i>
+                            <span>تطبيق مهارات التصميم على مشاريع دراسية</span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==================== 3. صفحة أهم الإنجازات ==================== -->
+        <section id="achievements" class="content-section hidden fade-in">
+            <div class="mb-12">
+                <h2 class="text-3xl font-bold text-black mb-2">أهم الإنجازات</h2>
+                <div class="w-12 h-[2px] bg-olive"></div>
+                <p class="text-gray80 mt-4 font-light">أبرز الأعمال والمشاريع الأكاديمية والتطبيقية.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                
+                <!-- Achievement 1 -->
+                <div class="flex items-start gap-5 p-6 bg-white border border-grayD2 hover:shadow-sm transition-shadow">
+                    <div class="w-12 h-12 bg-bgSoft border border-grayD2 flex items-center justify-center text-olive shrink-0">
+                        01
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-black text-lg mb-2">موقع بورتفوليو شخصي</h3>
+                        <p class="text-sm text-gray80 leading-relaxed">تصميم وبناء موقع إلكتروني شخصي يعرض السيرة الذاتية والأعمال بأسلوب احترافي وحديث.</p>
+                    </div>
+                </div>
+
+                <!-- Achievement 2 -->
+                <div class="flex items-start gap-5 p-6 bg-white border border-grayD2 hover:shadow-sm transition-shadow">
+                    <div class="w-12 h-12 bg-bgSoft border border-grayD2 flex items-center justify-center text-olive shrink-0">
+                        02
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-black text-lg mb-2">صفحات ويب هيكلية</h3>
+                        <p class="text-sm text-gray80 leading-relaxed">إنشاء وتكويد صفحات ويب متكاملة باستخدام لغات الترميز والتنسيق الأساسية HTML و CSS.</p>
+                    </div>
+                </div>
+
+                <!-- Achievement 3 -->
+                <div class="flex items-start gap-5 p-6 bg-white border border-grayD2 hover:shadow-sm transition-shadow">
+                    <div class="w-12 h-12 bg-bgSoft border border-grayD2 flex items-center justify-center text-olive shrink-0">
+                        03
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-black text-lg mb-2">مشاريع الوسائط المتعددة</h3>
+                        <p class="text-sm text-gray80 leading-relaxed">تنفيذ وتسليم مشاريع تطبيقية لمقررات الوسائط المتعددة تشمل تحرير وإنتاج المحتوى الرقمي.</p>
+                    </div>
+                </div>
+
+                <!-- Achievement 4 -->
+                <div class="flex items-start gap-5 p-6 bg-white border border-grayD2 hover:shadow-sm transition-shadow">
+                    <div class="w-12 h-12 bg-bgSoft border border-grayD2 flex items-center justify-center text-olive shrink-0">
+                        04
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-black text-lg mb-2">تطوير مهارات التصميم</h3>
+                        <p class="text-sm text-gray80 leading-relaxed">تطوير مستمر في مهارات التصميم والتنسيق واختيار الألوان والخطوط لبناء واجهات مستخدم جذابة.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==================== 4. صفحة اتصل بي ==================== -->
+        <section id="contact" class="content-section hidden fade-in">
+            <div class="mb-12">
+                <h2 class="text-3xl font-bold text-black mb-2">اتصل بي</h2>
+                <div class="w-12 h-[2px] bg-olive"></div>
+            </div>
+
+            <div class="bg-white border border-grayD2 p-8 md:p-12">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                    
+                    <!-- Form (Minimal) -->
+                    <div>
+                        <h3 class="text-xl font-bold text-black mb-6">أرسل رسالة</h3>
+                        <form onsubmit="event.preventDefault(); alert('تم الإرسال بنجاح');" class="space-y-6">
+                            <div>
+                                <input type="text" placeholder="الاسم" class="w-full bg-bgSoft border border-grayD2 px-4 py-3 text-sm focus:outline-none focus:border-olive transition-colors text-black placeholder-grayA4" required>
+                            </div>
+                            <div>
+                                <input type="email" placeholder="البريد الإلكتروني" class="w-full bg-bgSoft border border-grayD2 px-4 py-3 text-sm focus:outline-none focus:border-olive transition-colors text-black placeholder-grayA4 text-left" dir="ltr" required>
+                            </div>
+                            <div>
+                                <textarea rows="4" placeholder="نص الرسالة" class="w-full bg-bgSoft border border-grayD2 px-4 py-3 text-sm focus:outline-none focus:border-olive transition-colors text-black placeholder-grayA4 resize-none" required></textarea>
+                            </div>
+                            <button type="submit" class="bg-black text-white px-8 py-3 text-sm hover:bg-olive transition-colors duration-300 w-full md:w-auto">
+                                إرسال
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Contact Info -->
+                    <div class="md:border-r border-grayD2 md:pr-12">
+                        <h3 class="text-xl font-bold text-black mb-6">معلومات التواصل</h3>
+                        
+                        <div class="space-y-8">
+                            <div>
+                                <p class="text-xs text-grayA4 uppercase tracking-wider mb-1">البريد الإلكتروني</p>
+                                <p class="text-black font-medium text-lg">example@email.com</p>
+                            </div>
+                            
+                            <div>
+                                <p class="text-xs text-grayA4 uppercase tracking-wider mb-1">رقم التواصل</p>
+                                <p class="text-black font-medium text-lg" dir="ltr">050 742 1045</p>
+                            </div>
+
+                            <div>
+                                <p class="text-xs text-grayA4 uppercase tracking-wider mb-4">وسائل التواصل الاجتماعي</p>
+                                <div class="flex gap-4">
+                                    <a href="#" class="w-10 h-10 border border-grayD2 flex items-center justify-center text-gray80 hover:text-olive hover:border-olive transition-all">
+                                        <i class="fab fa-instagram"></i>
+                                    </a>
+                                    <a href="#" class="w-10 h-10 border border-grayD2 flex items-center justify-center text-gray80 hover:text-olive hover:border-olive transition-all">
+                                        <i class="fab fa-twitter"></i>
+                                    </a>
+                                    <a href="#" class="w-10 h-10 border border-grayD2 flex items-center justify-center text-gray80 hover:text-olive hover:border-olive transition-all">
+                                        <i class="fab fa-snapchat-ghost"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Minimalist Footer -->
+    <footer class="border-t border-grayD2 py-8 mt-auto">
+        <div class="max-w-6xl mx-auto px-6 text-center md:text-left flex flex-col md:flex-row justify-between items-center gap-4">
+            <p class="text-gray80 text-sm font-light">
+                &copy; 2024 رنيم علي الحارثي. جميع الحقوق محفوظة.
+            </p>
+            <div class="text-grayA4 text-xs tracking-widest uppercase">
+                Minimalist Portfolio
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Navigation -->
+    <script>
+        function switchTab(targetId) {
+            // Hide all sections
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.add('hidden');
+                section.classList.remove('block');
+                
+                // Re-trigger animation hack
+                section.classList.remove('fade-in');
+                void section.offsetWidth; 
+            });
+
+            // Show target section
+            const target = document.getElementById(targetId);
+            if(target) {
+                target.classList.remove('hidden');
+                target.classList.add('block', 'fade-in');
+            }
+
+            // Update nav links styling
+            document.querySelectorAll('.nav-link').forEach(link => {
+                if (link.getAttribute('data-target') === targetId) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Mobile Menu Logic
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        function closeMobileMenu() {
+            if (!menu.classList.contains('hidden')) {
+                menu.classList.add('hidden');
+            }
+        }
+    </script>
+</body>
+</html>
